@@ -6,7 +6,8 @@
   "scripts": {
     "preview": "node preview.mjs",
     "start": "node preview.mjs",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "build:near": "node build-near.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

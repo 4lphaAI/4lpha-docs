@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const page = new URL('./index.html', import.meta.url);
+const nearPage = new URL('./NEAR/index.html', import.meta.url);
 const favicon = new URL('./favicon.png', import.meta.url);
 
 // The docs are one self-contained page with a client-side router, so every
@@ -11,13 +12,24 @@ const favicon = new URL('./favicon.png', import.meta.url);
 const servesPage = (pathname) =>
   pathname === '/' || pathname === '/index.html' || !/\.[a-z0-9]+$/i.test(pathname);
 
+// The NEAR docs are a separate self-contained page under /NEAR (`/NEAR`,
+// `/NEAR/grid`, `/NEAR/index.html`; `/near` works too). Built by build-near.mjs.
+const nearPath = (pathname) => /^\/near(?:\/|$)/i.test(pathname);
+const servesNearPage = (pathname) =>
+  !/\.[a-z0-9]+$/i.test(pathname) || /^\/near\/index\.html$/i.test(pathname);
+const route = (pathname) => {
+  if (pathname === '/favicon.png') return favicon;
+  if (nearPath(pathname)) return servesNearPage(pathname) ? nearPage : null;
+  return servesPage(pathname) ? page : null;
+};
+
 const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end('Method not allowed');
     return;
   }
   const { pathname } = new URL(request.url, 'http://localhost');
-  const asset = pathname === '/favicon.png' ? favicon : servesPage(pathname) ? page : null;
+  const asset = route(pathname);
   if (asset === null) {
     response.writeHead(404).end('Not found');
     return;
