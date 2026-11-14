@@ -8,7 +8,32 @@ export const reviewed = 'November 13, 2026';
 
 const app = 'https://near.4lpha.tech';
 
+// YouTube card, same markup as the BNB Chain docs tutorials.
+const video = (id, label) => `<div style="margin:26px 0 30px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)"><a href="https://youtu.be/${id}" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;text-decoration:none"><img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Watch the ${label} on YouTube" style="display:block;width:100%;height:auto"><span style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:var(--text);font-size:14px"><strong>Watch the ${label}</strong><span style="color:var(--accent);white-space:nowrap">Open on YouTube ↗</span></span></a></div>`;
+const videoNote = '<p class="example-note">The video is illustrative. Actual prices, fills, fees, timing and outcomes depend on your settings, pool state and execution conditions on NEAR mainnet.</p>';
+
 export default [
+{id:'tutorial',group:'Tutorials',title:'Full tutorial',lead:'A complete walkthrough of 4lpha on NEAR, from connecting a wallet to managing a running agent.',body:`
+<p>This video walks through the whole product: choosing an agent, the hire window with the wallet policy and management link, funding, and following the agent on its page.</p>
+${video('LiskEYE7MjE', '4lpha NEAR full tutorial')}
+<p>Read <a href="#hire">Hire a live agent</a> for every step in writing, and <a href="#controls">Monitor & manage</a> for the owner controls.</p>
+${videoNote}`},
+{id:'grid-tutorial',group:'Tutorials',title:'Grid agent tutorial',lead:'How the Grid agent places DCL limit orders on USDC/wNEAR and reverses them after each fill.',body:`
+${video('oqsXoihV0O8', 'Grid agent tutorial')}
+<p>Guide: <a href="#grid">Grid agent</a>.</p>
+${videoNote}`},
+{id:'lp-tutorial',group:'Tutorials',title:'LP agent tutorial',lead:'How the LP agent opens a concentrated-liquidity position on Rhea DCL and rotates it when the price leaves the range.',body:`
+${video('1V9U_7v7kc4', 'LP agent tutorial')}
+<p>Guide: <a href="#lp">Liquidity (LP) agent</a>.</p>
+${videoNote}`},
+{id:'schedule-tutorial',group:'Tutorials',title:'Schedule buy tutorial',lead:'How to buy a fixed NEAR amount of one token on a timer.',body:`
+${video('DCbxlC-sVyQ', 'Schedule buy tutorial')}
+<p>Guide: <a href="#schedule">Schedule buy</a>.</p>
+${videoNote}`},
+{id:'dca-tutorial',group:'Tutorials',title:'Auto DCA tutorial',lead:'How Auto DCA buys a base order, adds at price steps below it and takes profit back to NEAR.',body:`
+${video('PIz6a1rvetw', 'Auto DCA tutorial')}
+<p>Guide: <a href="#dca">Auto DCA</a>.</p>
+${videoNote}`},
 {id:'start',group:'Start here',title:'Start with 4lpha on NEAR',lead:'Autonomous DeFi agents on NEAR mainnet, each in its own wallet, under a spending policy you own on chain.',body:`
 <p><strong>4lpha on NEAR runs a Grid, a liquidity position or a buying plan on Rhea Finance around the clock, from a separate wallet for each agent.</strong> You deposit NEAR only. The agent wraps it and swaps into whatever its strategy needs, and when you stop it, it pays you back NEAR plus the other token. The agent signs through an OutLayer custody wallet whose policy belongs to your NEAR account: you can freeze it at any time, and only you can change it.</p>
 <div class="eyebrow"><span class="badge accent">NEAR MAINNET</span><span class="badge">RHEA FINANCE · CLASSIC + DCL</span><span class="badge">OUTLAYER CUSTODY WALLET</span><span class="badge">DEMO WITHOUT FUNDS</span></div>
