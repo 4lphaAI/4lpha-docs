@@ -19,6 +19,7 @@ const servesNearPage = (pathname) =>
   !/\.[a-z0-9]+$/i.test(pathname) || /^\/near\/index\.html$/i.test(pathname);
 const route = (pathname) => {
   if (pathname === '/favicon.png') return favicon;
+  if (/^\/base(?:\/|$)/i.test(pathname)) return servesPage(pathname) || /^\/base\/index\.html$/i.test(pathname) ? new URL('./BASE/index.html', import.meta.url) : null;
   if (nearPath(pathname)) return servesNearPage(pathname) ? nearPage : null;
   return servesPage(pathname) ? page : null;
 };

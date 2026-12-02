@@ -4,9 +4,11 @@ Standalone documentation site for the 4lpha Agent Marketplace.
 
 [Live site](https://docs.4lpha.tech) · [NEAR docs](https://docs.4lpha.tech/NEAR)
 
+[Base docs](BASE/index.html) cover strategy selection, Bankr wallet setup and owner controls. Articles live in `base-src/pages.js` and `base-src/guides.js`. The Base marketplace animations are bundled from `base-src/explainers/` with the player in `base-src/player.jsx`. To rebuild, run `npm run build:base` and preview at `http://127.0.0.1:4318/BASE`.
+
 ## Local development
 
-The checked-in `index.html` and `NEAR/index.html` are self-contained and can be opened directly.
+The checked-in `index.html`  , `NEAR/index.html` and `BASE/index.html` are self-contained and can be opened directly.
 
 ```bash
 npm install

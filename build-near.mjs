@@ -6,6 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
+const baseEdition = process.argv.includes('--base');
+const source = baseEdition ? 'base-src' : 'near-src';
+const chain = baseEdition ? 'BASE' : 'NEAR';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const main = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const pick = (re, label) => {
@@ -17,7 +20,7 @@ const baseStyle = pick(/<style>[\s\S]*?<\/style>/, 'base <style>');
 const readingStyle = pick(/<style id="docs-reading">[\s\S]*?<\/style>/, 'docs-reading <style>');
 const logo = pick(/<a class="brand"[^>]*><img src="data:image\/png;base64,[A-Za-z0-9+/=]+"/, 'brand image').match(/data:image\/png;base64,[A-Za-z0-9+/=]+/)[0];
 
-const {default: pages, edition, reviewed} = await import(pathToFileURL(path.join(root, 'near-src/pages.js')).href);
+const {default: pages, edition, reviewed} = await import(pathToFileURL(path.join(root, source, 'pages.js')).href);
 
 // Checks: unique ids, every #link resolves, no em dash (house style for NEAR content).
 const ids = new Set();
@@ -35,13 +38,21 @@ if (problems.length) throw new Error('NEAR docs content problems:\n- ' + problem
 
 // JSON inside an inline <script>: escape "<" so no "</script" or "<!--" can end it early.
 const data = JSON.stringify(pages.map(({id, group, title, nav, lead, body}) => ({id, group, title, ...(nav ? {nav} : {}), lead, body}))).replace(/</g, '\\u003c');
-const template = fs.readFileSync(path.join(root, 'near-src/template.html'), 'utf8');
+const template = fs.readFileSync(path.join(root, source, 'template.html'), 'utf8');
 const values = {BASE_STYLE: baseStyle, READING_STYLE: readingStyle, LOGO: logo, PAGES: data, EDITION: edition, REVIEWED: reviewed};
+if (baseEdition) {
+  const {build} = await import('esbuild');
+  const result = await build({
+    entryPoints: [path.join(root, 'base-src/player.jsx')], bundle: true, write: false,
+    format: 'iife', minify: true, define: {'process.env.NODE_ENV': '"production"'}
+  });
+  values.BASE_PLAYER = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+}
 const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (whole, key) => {
   if (!(key in values)) throw new Error(`template: unknown placeholder ${whole}`);
   return values[key];
 });
-const out = path.join(root, 'NEAR', 'index.html');
+const out = path.join(root, chain, 'index.html');
 fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(out, html);
-console.log(`Built NEAR docs: ${pages.length} pages, ${Buffer.byteLength(html)} bytes -> NEAR/index.html`);
+console.log(`Built ${chain} docs: ${pages.length} pages, ${Buffer.byteLength(html)} bytes -> ${chain}/index.html`);
