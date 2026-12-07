@@ -8,7 +8,8 @@
     "start": "node preview.mjs",
     "build": "node build.mjs",
     "build:base": "node build-near.mjs --base",
-    "build:near": "node build-near.mjs"
+    "build:near": "node build-near.mjs",
+    "build:sol": "node build-near.mjs --sol"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

@@ -1,5 +1,5 @@
-// Builds the standalone NEAR docs page served at /NEAR.
-// Content lives in near-src/pages.js; near-src/template.html is the page shell.
+// Builds the standalone NEAR docs page served at /NEAR; --base builds /BASE and --sol builds /SOL.
+// Content lives in near-src/pages.js; near-src/template.html is the page shell (base-src/ and sol-src/ likewise).
 // Styles, fonts and the wordmark are copied from index.html so both docs look the same.
 // No packages are needed: run `node build-near.mjs` (or `npm run build:near`).
 import fs from 'node:fs';
@@ -7,8 +7,9 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const baseEdition = process.argv.includes('--base');
-const source = baseEdition ? 'base-src' : 'near-src';
-const chain = baseEdition ? 'BASE' : 'NEAR';
+const solEdition = process.argv.includes('--sol');
+const source = baseEdition ? 'base-src' : solEdition ? 'sol-src' : 'near-src';
+const chain = baseEdition ? 'BASE' : solEdition ? 'SOL' : 'NEAR';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const main = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const pick = (re, label) => {
@@ -34,7 +35,7 @@ for (const p of pages) {
   for (const [, target] of p.body.matchAll(/href="#([^"/]+)(?:\/\d+)?"/g)) if (!ids.has(target)) problems.push(`${p.id}: link to missing page #${target}`);
   for (const key of ['title', 'nav', 'lead', 'body']) if (typeof p[key] === 'string' && p[key].includes('—')) problems.push(`${p.id}: em dash in ${key}`);
 }
-if (problems.length) throw new Error('NEAR docs content problems:\n- ' + problems.join('\n- '));
+if (problems.length) throw new Error(chain + ' docs content problems:\n- ' + problems.join('\n- '));
 
 // JSON inside an inline <script>: escape "<" so no "</script" or "<!--" can end it early.
 const data = JSON.stringify(pages.map(({id, group, title, nav, lead, body}) => ({id, group, title, ...(nav ? {nav} : {}), lead, body}))).replace(/</g, '\\u003c');

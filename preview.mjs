@@ -20,6 +20,8 @@ const servesNearPage = (pathname) =>
 const route = (pathname) => {
   if (pathname === '/favicon.png') return favicon;
   if (/^\/base(?:\/|$)/i.test(pathname)) return servesPage(pathname) || /^\/base\/index\.html$/i.test(pathname) ? new URL('./BASE/index.html', import.meta.url) : null;
+  // The Solana docs: /SOL, /SOL/<page>, /SOL/index.html (/sol works too). Built by `npm run build:sol`.
+  if (/^\/sol(?:\/|$)/i.test(pathname)) return servesPage(pathname) || /^\/sol\/index\.html$/i.test(pathname) ? new URL('./SOL/index.html', import.meta.url) : null;
   if (nearPath(pathname)) return servesNearPage(pathname) ? nearPage : null;
   return servesPage(pathname) ? page : null;
 };
