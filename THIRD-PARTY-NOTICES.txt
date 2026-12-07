@@ -72,7 +72,7 @@ SOFTWARE.
 
 Logos in the Solana docs
 The Solana docs (SOL/index.html, sources in sol-src/img/) show the marks of
-Solana, Phoenix, Solflare, USDC (Circle), Helius, CoinGecko, Bitcoin, Ethereum
+Solana, Phoenix, Solflare, Helius, CoinGecko, Bitcoin, Ethereum
 and Hyperliquid (HYPE), as the 4lpha Solana app shows them, to identify the
 services and assets the product uses. They are trademarks of their respective
 owners, used for identification only, and imply no endorsement.
