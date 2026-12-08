@@ -1,7 +1,7 @@
 // Builds the standalone NEAR docs page served at /NEAR; --base builds /BASE and --sol builds /SOL.
 // Content lives in near-src/pages.js; near-src/template.html is the page shell (base-src/ and sol-src/ likewise).
 // Styles, fonts and the wordmark are copied from index.html so both docs look the same.
-// No packages are needed: run `node build-near.mjs` (or `npm run build:near`).
+// NEAR needs no packages: run `node build-near.mjs` (or `npm run build:near`). --base and --sol bundle React animations with esbuild (npm install).
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -41,13 +41,16 @@ if (problems.length) throw new Error(chain + ' docs content problems:\n- ' + pro
 const data = JSON.stringify(pages.map(({id, group, title, nav, lead, body}) => ({id, group, title, ...(nav ? {nav} : {}), lead, body}))).replace(/</g, '\\u003c');
 const template = fs.readFileSync(path.join(root, source, 'template.html'), 'utf8');
 const values = {BASE_STYLE: baseStyle, READING_STYLE: readingStyle, LOGO: logo, PAGES: data, EDITION: edition, REVIEWED: reviewed};
-if (baseEdition) {
+// Base and Solana bundle their React animations (base-src/player.jsx, sol-src/player.jsx) into the page.
+if (baseEdition || solEdition) {
   const {build} = await import('esbuild');
   const result = await build({
-    entryPoints: [path.join(root, 'base-src/player.jsx')], bundle: true, write: false,
-    format: 'iife', minify: true, define: {'process.env.NODE_ENV': '"production"'}
+    entryPoints: [path.join(root, source, 'player.jsx')], bundle: true, write: false,
+    format: 'iife', minify: true, define: {'process.env.NODE_ENV': '"production"'},
+    // The Solana guides come from a Next.js app and use the automatic JSX runtime.
+    ...(solEdition ? {jsx: 'automatic'} : {})
   });
-  values.BASE_PLAYER = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+  values[chain + '_PLAYER'] = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 }
 const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (whole, key) => {
   if (!(key in values)) throw new Error(`template: unknown placeholder ${whole}`);

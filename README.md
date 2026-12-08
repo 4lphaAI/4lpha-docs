@@ -4,7 +4,7 @@ Standalone documentation site for the 4lpha Agent Marketplace.
 
 [Live site](https://docs.4lpha.tech) · [NEAR docs](https://docs.4lpha.tech/NEAR)
 
-[Solana docs](SOL/index.html) cover the Phoenix perpetuals agents (Grid, Arbitrage, Futures DCA, Smart Switch), the delegated agent key, manual trading, the Sigma copilot and Account. Articles live in `sol-src/pages.js`; app screenshots and logos live in `sol-src/img/` and are inlined into the page at build time. Rebuild with `npm run build:sol` (no packages needed) and preview at `http://127.0.0.1:4318/SOL`.
+[Solana docs](SOL/index.html) cover the Phoenix perpetuals agents (Grid, Arbitrage, Futures DCA, Smart Switch), the delegated agent key, manual trading, the Sigma copilot and Account. Articles live in `sol-src/pages.js`; app screenshots and logos live in `sol-src/img/` and are inlined into the page at build time. The agent animations in `sol-src/guides/` are ported from the app's Quick guide and bundled with `sol-src/player.jsx`. Run `npm install`, rebuild with `npm run build:sol` and preview at `http://127.0.0.1:4318/SOL`.
 
 [Base docs](BASE/index.html) cover strategy selection, Bankr wallet setup and owner controls. Articles live in `base-src/pages.js` and `base-src/guides.js`. The Base marketplace animations are bundled from `base-src/explainers/` with the player in `base-src/player.jsx`. To rebuild, run `npm run build:base` and preview at `http://127.0.0.1:4318/BASE`.
 
