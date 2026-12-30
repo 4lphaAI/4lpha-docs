@@ -38,7 +38,7 @@ for (const p of pages) {
 if (problems.length) throw new Error(chain + ' docs content problems:\n- ' + problems.join('\n- '));
 
 // JSON inside an inline <script>: escape "<" so no "</script" or "<!--" can end it early.
-const data = JSON.stringify(pages.map(({id, group, title, nav, lead, body}) => ({id, group, title, ...(nav ? {nav} : {}), lead, body}))).replace(/</g, '\\u003c');
+const data = JSON.stringify(pages.map(({id, group, title, nav, reviewed: own, lead, body}) => ({id, group, title, ...(nav ? {nav} : {}), ...(own ? {reviewed: own} : {}), lead, body}))).replace(/</g, '\\u003c');
 const template = fs.readFileSync(path.join(root, source, 'template.html'), 'utf8');
 const values = {BASE_STYLE: baseStyle, READING_STYLE: readingStyle, LOGO: logo, PAGES: data, EDITION: edition, REVIEWED: reviewed};
 // Base and Solana bundle their React animations (base-src/player.jsx, sol-src/player.jsx) into the page.
